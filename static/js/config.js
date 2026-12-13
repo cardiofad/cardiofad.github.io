@@ -3,11 +3,12 @@
 window.CARDIOFAD = {
   paperUrl: "https://arxiv.org/pdf/2610.19050",
   arxivUrl: "https://arxiv.org/abs/2610.19050",
-  bibtex: `@article{liu2026focus,
-  title={Focus, Align, and Diffuse: Time-Series-Aware Keyframe Diffusion for Cardiac Dynamic Synthesis from Sparse Observations},
-  author={Liu, Junkai and Wu, Haofan and Aung, Nay and Lima, Joao AC and Petersen, Steffen E and Zhang, Le},
-  journal={arXiv preprint arXiv:2610.19050},
-  year={2026}
+  bibtex: `@inproceedings{
+liu2026focus,
+title={Focus, Align, and Diffuse: Time-Series-Aware Keyframe Diffusion for Cardiac Dynamic Synthesis from Sparse Observations},
+author={Junkai Liu and Haofan Wu and Nay Aung and Joao A. C. Lima and Steffen E. Petersen and Le Zhang},
+booktitle={The Fortieth Annual Conference on Neural Information Processing Systems},
+year={2026},
 }`,
   // Optional: replace the explicitly labeled Scholar search with a verified personal profile.
   limaScholarUrl: "",
