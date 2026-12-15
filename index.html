@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="static/css/bulma-carousel.min.css">
   <link rel="stylesheet" href="static/css/fontawesome.all.min.css">
   <link rel="stylesheet" href="static/css/academicons.min.css">
-  <link rel="stylesheet" href="static/css/index.css?v=20261129-research-navigation">
+  <link rel="stylesheet" href="static/css/index.css?v=20261216-research-visitors">
   <link rel="stylesheet" href="static/css/figure-lightbox.css?v=20261012">
   <link rel="stylesheet" href="static/css/cmr-viewer.css?v=20261012-keyframe-link">
   <link rel="stylesheet" href="static/css/keyframe-timeline.css?v=20261011-slider-spacing">
@@ -25,7 +25,7 @@
   <script src="static/js/fontawesome.all.min.js" defer></script>
   <script src="static/js/config.js?v=20261214-neurips" defer></script>
   <script src="static/js/bulma-carousel.min.js" defer></script>
-  <script src="static/js/index.js?v=20261129-research-navigation" defer></script>
+  <script src="static/js/index.js?v=20261216-research-visitors" defer></script>
   <script src="static/js/figure-lightbox.js?v=20261012" defer></script>
   <script src="static/js/keyframe-data.js?v=20261013-neutral-case-names" defer></script>
   <script src="static/js/video-playback.js?v=20261012-method" defer></script>
@@ -44,15 +44,51 @@
         <a href="#abstract">Abstract</a><a href="#insight">Key insight</a><a href="#method">Method</a><a href="#results">Results</a><a href="#videos">Videos</a>
       </div>
       <details class="research-dropdown">
-        <summary>More Research<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></summary>
-        <ul class="research-menu" aria-label="More research project websites">
-          <li><a href="https://meduet.github.io/" target="_blank" rel="noopener noreferrer">MeDUET</a></li>
-          <li><a href="https://copedit.github.io/" target="_blank" rel="noopener noreferrer">CoPeDiT</a></li>
-          <li><a href="https://cardiofad.github.io/" target="_blank" rel="noopener noreferrer">CardioFAD</a></li>
-          <li><a href="https://volumeprobe.github.io/" target="_blank" rel="noopener noreferrer">VolumeProbe</a></li>
-          <li><a href="https://spira-project.github.io/" target="_blank" rel="noopener noreferrer">SPIRA</a></li>
-          <li><a href="https://streamrefine.github.io/" target="_blank" rel="noopener noreferrer">StreamRefine</a></li>
-        </ul>
+        <summary>
+          <svg class="research-flask" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v7L4 19a1.4 1.4 0 0 0 1.2 2h13.6a1.4 1.4 0 0 0 1.2-2l-6-9V3M7.5 14h9"/></svg>
+          More Research
+          <svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
+        </summary>
+        <div class="research-menu">
+          <div class="research-header">
+            <strong id="research-title">Research Projects</strong>
+            <button type="button" class="research-close" aria-label="Close More Research">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg>
+            </button>
+          </div>
+          <ul aria-labelledby="research-title">
+            <li><a href="https://meduet.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/meduet.svg" width="34" height="34" alt="">
+              <strong>MeDUET</strong><span class="work-venue venue-arxiv">arXiv 2026</span>
+              <span class="work-description">Separating anatomy from appearance in 3D scans</span>
+            </a></li>
+            <li><a href="https://copedit.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/copedit.svg" width="34" height="34" alt="">
+              <strong>CoPeDiT</strong><span class="work-venue venue-tmlr">TMLR 2026</span>
+              <span class="work-description">Reconstructing missing MRI slices and modalities</span>
+            </a></li>
+            <li><a href="#top" aria-current="page">
+              <img class="work-icon" src="static/images/favicon.svg?v=20261009-red-purple-blue" width="34" height="34" alt="">
+              <strong>CardioFAD</strong><span class="work-venue venue-neurips">NeurIPS 2026</span>
+              <span class="work-description">Generating cardiac motion from a single scan</span>
+            </a></li>
+            <li><a href="https://volumeprobe.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/volumeprobe.svg" width="34" height="34" alt="">
+              <strong>VolumeProbe</strong><span class="work-venue venue-neurips">NeurIPS 2026</span>
+              <span class="work-description">Selecting 3D regions for self-supervised learning</span>
+            </a></li>
+            <li><a href="https://spira-project.github.io/" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/spira.svg" width="34" height="34" alt="">
+              <strong>SPIRA</strong><span class="work-venue venue-arxiv">arXiv 2026</span>
+              <span class="work-description">Balancing source and prefix in 3D image translation</span>
+            </a></li>
+            <li><a href="https://github.com/JK-Liu7/StreamRefine" target="_blank" rel="noopener noreferrer">
+              <img class="work-icon" src="static/images/projects/streamrefine.svg" width="34" height="34" alt="">
+              <strong>StreamRefine</strong><span class="work-venue">Preprint 2026</span>
+              <span class="work-description">Learning when to stop refining a translated scan</span>
+            </a></li>
+          </ul>
+        </div>
       </details>
     </div>
   </nav>
@@ -808,6 +844,11 @@
           <div class="content">
             <p>The website template is borrowed from <a href="https://github.com/nerfies/nerfies.github.io" target="_blank" rel="noopener noreferrer">Nerfies website template</a> under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
           </div>
+          <a class="visitor-count" href="https://laobi.icu/" target="_blank" rel="noopener noreferrer" title="About the page view counter">
+            <img hidden referrerpolicy="no-referrer" alt="CardioFAD page views" fetchpriority="low">
+            <span class="visitor-fallback">visitors<span class="visitor-value">—</span></span>
+            <span class="visitor-scope">CardioFAD project page only</span>
+          </a>
         </div>
       </div>
     </div>

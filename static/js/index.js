@@ -3,6 +3,36 @@
   "use strict";
   const config = window.CARDIOFAD || {};
 
+  // Count document loads on the public site. Local previews keep a separate tally.
+  function countPageView() {
+    const counter = document.querySelector(".visitor-count");
+    if (!counter) return;
+    const pageId = "cardiofad.github.io.project-page";
+    if (location.origin !== "https://cardiofad.github.io" || !["/", "/index.html"].includes(location.pathname)) {
+      counter.querySelector(".visitor-scope").textContent = "Local preview only";
+      counter.title = "Page views in this browser only";
+      try {
+        const key = pageId + ".preview";
+        const views = (Number(localStorage.getItem(key)) || 0) + 1;
+        localStorage.setItem(key, String(views));
+        counter.querySelector(".visitor-value").textContent = views.toLocaleString("en-US");
+      } catch {
+        counter.title = "Local view count unavailable";
+      }
+      return;
+    }
+
+    const badge = counter.querySelector("img");
+    const url = new URL("https://visitor-badge.laobi.icu/badge");
+    url.search = new URLSearchParams({
+      page_id: pageId, left_text: "visitors", left_color: "#454d6c", right_color: "#5767b5", radius: "5"
+    });
+    badge.addEventListener("load", () => { badge.hidden = false; }, { once: true });
+    badge.addEventListener("error", () => { counter.title = "Page view count unavailable"; }, { once: true });
+    badge.src = url.href;
+  }
+  countPageView();
+
   for (const [id, url] of [["paper-link", config.paperUrl], ["arxiv-link", config.arxivUrl]]) {
     if (!url || !url.trim()) continue;
     const link = document.getElementById(id);
@@ -269,6 +299,13 @@
   scheduleNavigationUpdate();
 
   const researchDropdown = document.querySelector(".research-dropdown");
+  researchDropdown.querySelector(".research-close").addEventListener("click", () => {
+    researchDropdown.open = false;
+    researchDropdown.querySelector("summary").focus({ preventScroll: true });
+  });
+  researchDropdown.addEventListener("focusout", event => {
+    if (event.relatedTarget && !researchDropdown.contains(event.relatedTarget)) researchDropdown.open = false;
+  });
   document.addEventListener("click", event => {
     if (!researchDropdown?.open || !(event.target instanceof Node)) return;
     const selectedLink = event.target instanceof Element && event.target.closest("a[href]");
