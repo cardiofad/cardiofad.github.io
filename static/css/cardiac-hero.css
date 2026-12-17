@@ -9,19 +9,8 @@
   z-index: -1;
   pointer-events: none;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 38% 85% at 3% 33%, #ffe0e6 0%, #fff2f6 51%, transparent 100%),
-    radial-gradient(ellipse 38% 85% at 97% 33%, #daeaff 0%, #f0f1ff 51%, transparent 100%),
-    linear-gradient(#fbfaff, #fff 70%);
-  mask-image: linear-gradient(#000 76%, transparent 100%);
-}
-
-.cardiac-scene::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle, #9762aa38 .85px, transparent 1px) center / 18px 18px;
-  mask-image: linear-gradient(90deg, #000, transparent 31% 69%, #000);
+  background: linear-gradient(142deg, #e7eff6, #f6f7fb 50%, #ecebf6);
+  mask-image: linear-gradient(#000 68%, transparent 100%);
 }
 
 .cardiac-scene canvas {
@@ -29,7 +18,14 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  mask-image: linear-gradient(90deg, #000 19%, transparent 38% 62%, #000 81%);
+}
+
+.cardiac-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 51% 70% at 49% 57%,
+    #fffffffa 10%, #fffffff2 35%, #ffffffbc 60%, #ffffff27 91%, #ffffff12);
 }
 
 .cardiac-motion {
@@ -42,18 +38,18 @@
   width: 34px;
   height: 34px;
   padding: 0;
-  border: 1px solid #d8daea;
+  border: 1px solid #dfe5ef;
   border-radius: 50%;
   background: #ffffffce;
-  color: #777793;
+  color: #73839b;
   cursor: pointer;
   transition: color .2s, border-color .2s;
 }
 
 .cardiac-motion:hover,
 .cardiac-motion:focus-visible {
-  color: #654eae;
-  border-color: #ab91dd;
+  color: #445775;
+  border-color: #8b9abb;
 }
 
 .cardiac-motion.is-paused .pause,
@@ -61,15 +57,15 @@
   display: none;
 }
 
+@media (max-width: 1120px) {
+  .cardiac-scene::after {
+    background: radial-gradient(ellipse 74% 59% at 49% 57%,
+      #fffffff5 18%, #ffffffd9 60%, #ffffff45 92%, transparent);
+  }
+}
+
 @media (max-width: 760px) {
   .publication-header .hero-body { padding: 34px 12px 0; }
-  .publication-header .project-name { margin-bottom: 31px; font-size: min(10.3vw, 45px); }
-  .cardiac-scene {
-    background:
-      radial-gradient(ellipse 58% 40% at 0 6%, #ffe0e9, transparent),
-      radial-gradient(ellipse 58% 40% at 100% 6%, #dee9ff, transparent);
-  }
-  .cardiac-scene::before { height: 135px; }
 }
 
 @media (max-width: 480px) {
