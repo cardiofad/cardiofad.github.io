@@ -71,6 +71,7 @@ sup{font-size:.66em;margin-left:2px;top:-.5em}
   font-size:12px;font-weight:650;white-space:nowrap;
 }
 .venue-neurips{background:#e7efff;color:#345baf}
+.venue-iclr{background:#e0f5f0;color:#146d61}
 .venue-tmlr{background:#f2eafb;color:#78459e}
 .venue-arxiv{background:#fcecef;color:#aa4056}
 .research-menu a[aria-current="page"]{color:#475ab4;background:var(--nav-soft-gradient)}
